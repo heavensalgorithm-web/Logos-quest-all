@@ -62,11 +62,6 @@ body {
   }
 }
 
-@keyframes twinkleStar {
-  0%, 100% { opacity: 0.45; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
 .winter-snow-sky {
   position: fixed;
   inset: 0;
@@ -318,144 +313,19 @@ img.ico-img-sm {
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.55));
 }
 
-/* ================= GOLD & STAR CONNECTORS + FROSTED SECTION BUTTONS ================= */
-@keyframes snowPanelReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.96);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(2px) scale(1.01);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.festive-junction-line {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin: 6px 0 4px;
+.section-heading {
+  text-align: center;
   color: var(--gold-primary);
-}
-
-.festive-pin-badge {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #fffbeb, #facc15 55%, #b45309);
-  color: #0b1329;
-  border: 1.5px solid #fef08a;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 900;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.72);
-}
-
-.gold-link-stem {
-  width: 12px;
-  height: 14px;
-  border-left: 3px solid #eab308;
-  border-right: 3px solid #eab308;
-  border-radius: 4px;
-  margin-top: -1px;
-  opacity: 0.9;
-}
-
-.section-trigger-btn {
-  width: 100%;
-  background: linear-gradient(180deg, #274488 0%, #16295c 50%, #0d193b 100%);
-  color: var(--gold-primary);
-  border: 1.5px solid rgba(250, 204, 21, 0.65);
-  border-top: 3px solid #f8fafc;
-  border-radius: 14px;
-  padding: 14px 18px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 800;
-  cursor: pointer;
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(224, 242, 254, 0.22);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 5px 0 #713f12, 0 8px 18px rgba(0,0,0,0.48), inset 0 2px 4px rgba(255,255,255,0.28);
-  transition: all 0.2s ease;
-}
-
-.section-trigger-btn:hover {
-  transform: translateY(-2px);
-  border-color: #ffffff;
-  box-shadow: 0 7px 0 #854d0e, 0 12px 24px rgba(250, 204, 21, 0.38);
-}
-
-.section-trigger-btn.open {
-  border-color: #fef08a;
-  box-shadow: 0 5px 0 #854d0e, 0 0 20px rgba(250, 204, 21, 0.38);
-}
-
-.section-trigger-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.snow-tag-pill {
-  background: rgba(248, 250, 252, 0.16);
-  border: 1px solid rgba(224, 242, 254, 0.65);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 8px;
-}
-
-.section-trigger-arrow {
-  font-size: 14px;
-  color: #fef08a;
-  font-weight: 900;
-  transition: transform 0.2s ease;
-}
-
-.section-trigger-btn.open .section-trigger-arrow {
-  transform: rotate(90deg);
-}
-
-.section-collapsible-body {
-  display: none;
-  margin-top: 6px;
-  padding: 14px;
-  border-radius: 16px;
-  border: 1.5px solid rgba(224, 242, 254, 0.45);
-  border-top: 3px solid #e0f2fe;
-  background: rgba(11, 19, 41, 0.78);
-  box-shadow: 0 0 18px rgba(186, 230, 253, 0.16);
-}
-
-.section-collapsible-body.open {
-  display: block;
-  animation: snowPanelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.option-dock-item {
-  position: relative;
-  border-left: 3px solid var(--gold-primary);
-  animation: snowPanelReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.option-dock-item::before {
-  content: "❄";
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  color: #e0f2fe;
-  font-size: 13px;
-  font-weight: 900;
-  opacity: 0.9;
+  justify-content: center;
+  gap: 6px;
+  text-shadow: 0 2px 10px var(--gold-glow);
 }
 
 h1 {
@@ -1017,78 +887,39 @@ a {
     </div>
   </div>
 
-  <!-- 1. LIVE BIBLE EXAMS BUTTON + FROSTED PANEL -->
+  <!-- 1. LIVE BIBLE EXAMS CARD (DIRECT OPEN) -->
   <div class="card">
-    <button type="button" class="section-trigger-btn open" id="btnTriggerExams" onclick="toggleHomeSection('examsBodyPanel', 'btnTriggerExams')">
-      <span class="section-trigger-left">
-        <img data-ico="bible" class="ico-img-md" alt="Exams"><span id="dashExamsTitle">లైవ్ బైబిల్ పరీక్షలు</span>
-        <span class="snow-tag-pill">❄</span>
-      </span>
-      <span class="section-trigger-arrow">▼</span>
-    </button>
+    <h2 class="section-heading">
+      <img data-ico="bible" class="ico-img-md" alt="Exams"><span id="dashExamsTitle">Live Bible Exam</span>
+    </h2>
+    <p class="center" id="dashIstNotice">పరీక్షల సమయాలు IST ప్రకారం</p>
 
-    <div class="festive-junction-line">
-      <span class="festive-pin-badge">★</span>
-      <span class="gold-link-stem"></span>
+    <div class="center">
+      <button type="button" class="btn-action" style="max-width:240px;" id="refreshBtn" onclick="loadExams()">
+        <img data-ico="refresh" class="ico-img-sm" alt="Refresh"><span>పరీక్షలను రిఫ్రెష్ చేయండి</span>
+      </button>
     </div>
 
-    <div id="examsBodyPanel" class="section-collapsible-body open">
-      <p class="center" id="dashIstNotice">పరీక్షల సమయాలు IST ప్రకారం</p>
-
-      <div class="center">
-        <button type="button" class="btn-action" style="max-width:240px;" id="refreshBtn" onclick="loadExams()">
-          <img data-ico="refresh" class="ico-img-sm" alt="Refresh"><span>పరీక్షలను రిఫ్రెష్ చేయండి</span>
-        </button>
-      </div>
-
-      <p id="examStatus" class="center"></p>
-      <div id="examList"></div>
-    </div>
+    <p id="examStatus" class="center"></p>
+    <div id="examList"></div>
   </div>
 
-  <!-- 2. WINNERS BUTTON + FROSTED PANEL -->
-  <div class="card">
-    <button type="button" class="section-trigger-btn" id="btnTriggerWinners" onclick="toggleHomeSection('winnersBodyPanel', 'btnTriggerWinners')">
-      <span class="section-trigger-left">
-        <img data-ico="trophy" class="ico-img-md" alt="Winners"><span id="dashWinnersTitle">విజేతలు</span>
-        <span class="snow-tag-pill">❄</span>
-      </span>
-      <span class="section-trigger-arrow">▶</span>
-    </button>
-
-    <div class="festive-junction-line">
-      <span class="festive-pin-badge">★</span>
-      <span class="gold-link-stem"></span>
-    </div>
-
-    <div id="winnersBodyPanel" class="section-collapsible-body center">
-      <div class="exam option-dock-item">
-        <p id="dashWinnersDesc">ఈ వారపు విజేతలు త్వరలో కనిపిస్తారు.</p>
-        <a href="leaderboard.html" id="linkLeaderboard">లీడర్‌బోర్డ్ చూడండి →</a>
-      </div>
-    </div>
+  <!-- 2. WINNERS CARD (DIRECT OPEN) -->
+  <div class="card center">
+    <h2 class="section-heading">
+      <img data-ico="trophy" class="ico-img-md" alt="Winners"><span id="dashWinnersTitle">Winners</span>
+    </h2>
+    <p id="dashWinnersDesc">ఈ వారపు విజేతలు త్వరలో కనిపిస్తారు.</p>
+    <a href="leaderboard.html" id="linkLeaderboard">లీడర్‌బోర్డ్ చూడండి →</a>
   </div>
 
-  <!-- 3. MY RESULTS BUTTON + FROSTED PANEL -->
-  <div class="card">
-    <button type="button" class="section-trigger-btn" id="btnTriggerResults" onclick="toggleHomeSection('resultsBodyPanel', 'btnTriggerResults')">
-      <span class="section-trigger-left">
-        <img data-ico="chart" class="ico-img-md" alt="Results"><span id="dashResultsTitle">నా ఫలితాలు</span>
-        <span class="snow-tag-pill">❄</span>
-      </span>
-      <span class="section-trigger-arrow">▶</span>
-    </button>
-
-    <div class="festive-junction-line">
-      <span class="festive-pin-badge">★</span>
-    </div>
-
-    <div id="resultsBodyPanel" class="section-collapsible-body center">
-      <div class="exam option-dock-item">
-        <p id="dashResultsDesc">మీ పరీక్ష ఫలితాలు ఇక్కడ చూడవచ్చు.</p>
-        <a href="results.html" id="linkResults">ఫలితాలు చూడండి →</a>
-      </div>
-    </div>
+  <!-- 3. MY RESULTS CARD (DIRECT OPEN) -->
+  <div class="card center">
+    <h2 class="section-heading">
+      <img data-ico="chart" class="ico-img-md" alt="Results"><span id="dashResultsTitle">My Results</span>
+    </h2>
+    <p id="dashResultsDesc">మీ పరీక్ష ఫలితాలు ఇక్కడ చూడవచ్చు.</p>
+    <a href="results.html" id="linkResults">ఫలితాలు చూడండి →</a>
   </div>
 
   <div class="footer-links">
@@ -1417,24 +1248,6 @@ document.addEventListener("click", function(e) {
     window.triggerButtonIceBreak(btn);
   }
 }, true);
-
-window.toggleHomeSection = function(panelId, btnId) {
-  const panel = document.getElementById(panelId);
-  const btn = document.getElementById(btnId);
-  if (!panel || !btn) return;
-  const willOpen = !panel.classList.contains("open");
-  panel.classList.toggle("open", willOpen);
-  btn.classList.toggle("open", willOpen);
-  const arrow = btn.querySelector(".section-trigger-arrow");
-  if (arrow) arrow.textContent = willOpen ? "▼" : "▶";
-  if (willOpen) {
-    panel.querySelectorAll(".option-dock-item").forEach((el, idx) => {
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = `snowPanelReveal ${0.28 + idx * 0.06}s cubic-bezier(0.22, 1, 0.36, 1) backwards`;
-    });
-  }
-};
 
 const SUPABASE_URL = "https://jfhlesmfgwxlqdccfgit.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WJ8KhxWCP1tgi04LwHIx9Q_Os4FNKfp";
@@ -2299,21 +2112,13 @@ function renderExams(){
     ? `${icoImgHtml("online")}${t.liveCount.replace("{count}", liveCount)}`
     : t.upcomingOnly;
 
-  visible.forEach((exam, index) => {
+  visible.forEach((exam) => {
     const start = new Date(exam.start_time).getTime();
     const end = new Date(exam.end_time).getTime();
     const isLive = now >= start && now < end;
 
-    if (index > 0) {
-      const divider = document.createElement("div");
-      divider.className = "festive-junction-line";
-      divider.innerHTML = `<span class="festive-pin-badge">★</span><span class="gold-link-stem"></span>`;
-      list.appendChild(divider);
-    }
-
     const card = document.createElement("div");
-    card.className = "exam option-dock-item";
-    card.style.animationDelay = `${index * 0.06}s`;
+    card.className = "exam";
 
     card.appendChild(makeText("h3", exam.exam_name || "Bible Quiz"));
 
